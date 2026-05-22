@@ -1,0 +1,77 @@
+version: "3.1"
+
+rules:
+  - rule: greet
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
+
+  - rule: info general
+    steps:
+      - intent: ask_info_general
+      - action: utter_info_general
+
+  - rule: organization
+    steps:
+      - intent: ask_organization
+      - action: utter_organization
+
+  - rule: members
+    steps:
+      - intent: ask_members
+      - action: utter_members
+
+  - rule: publications
+    steps:
+      - intent: ask_publications
+      - action: utter_publications
+
+  - rule: projects
+    steps:
+      - intent: ask_projects
+      - action: utter_projects
+
+  - rule: themes
+    steps:
+      - intent: ask_themes
+      - action: utter_themes
+
+  - rule: theses
+    steps:
+      - intent: ask_theses
+      - action: utter_theses
+
+  - rule: internships
+    steps:
+      - intent: ask_internships
+      - action: utter_internships
+
+  - rule: news
+    steps:
+      - intent: ask_news
+      - action: utter_news
+
+  - rule: location
+    steps:
+      - intent: ask_location
+      - action: action_rag_retrieve
+
+  - rule: contact
+    steps:
+      - intent: ask_contact
+      - action: action_rag_retrieve
+
+  - rule: opening hours
+    steps:
+      - intent: ask_opening_hours
+      - action: utter_opening_hours

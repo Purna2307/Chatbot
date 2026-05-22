@@ -1,0 +1,7 @@
+version: "3.1"
+
+# No remote model server: the chatbot uses the local trained model.
+
+# Action server endpoint for custom actions (run `rasa run actions` to start)
+action_endpoint:
+  url: "http://localhost:5055/webhook"

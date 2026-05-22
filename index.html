@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Lab-I</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .content-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .content-tab {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #eceef8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .content-tab h4 {
+            color: #1f2b75;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .content-tab ul {
+            padding-left: 18px;
+            color: #555;
+        }
+
+        .content-tab li {
+            margin-bottom: 8px;
+        }
+
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .section-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item {
+            padding: 20px;
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Chat Widget Styles */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            font-family: Arial, sans-serif;
+        }
+
+        .chatbot-bubble {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 28px;
+            border: none;
+        }
+
+        .chatbot-bubble:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 40px rgba(0, 0, 0, 0.16);
+            display: none;
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+        .chatbot-status {
+            padding: 10px 15px 0;
+            background: white;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 15px 0;
+            background: white;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .quick-question {
+            border: 1px solid #d7dcff;
+            background: #f7f8ff;
+            color: #4c5fd5;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-question:hover {
+            transform: translateY(-1px);
+            background: #eef1ff;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .user .message-content {
+            background: #667eea;
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+
+        .bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chatbot-input-area {
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            background: white;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 12px 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chatbot-input-area input:focus {
+            border-color: #667eea;
+        }
+
+        .chatbot-input-area button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 15px;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #ccc;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                opacity: 0.5;
+                transform: translateY(0);
+            }
+            30% {
+                opacity: 1;
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .chatbot-container {
+                width: 90vw;
+                height: 80vh;
+                bottom: auto;
+                right: auto;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🚀 Lab-I</div>
+            <nav>
+                <a href="#about">À propos</a>
+                <a href="#services">Services</a>
+                <a href="#infos">Infos</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Bienvenue au Lab-I</h1>
+            <p>Explorez l'innovation avec notre laboratoire. Posez vos questions à notre assistant virtuel!</p>
+            <a href="#" class="cta-button">Découvrir plus</a>
+        </div>
+
+        <!-- Sections -->
+        <div class="sections" id="services">
+            <div class="section-card">
+                <h3>🔬 Recherche</h3>
+                <p>Le LAB-I travaille sur l'IoT, l'intelligence artificielle, les véhicules autonomes et les systèmes coopératifs.</p>
+            </div>
+            <div class="section-card">
+                <h3>🧭 Encadrement</h3>
+                <p>Le laboratoire encadre des stages, thèses, projets étudiants et travaux de recherche à l'URCA.</p>
+            </div>
+            <div class="section-card">
+                <h3>📢 Actualités</h3>
+                <p>Le site publie des séminaires, soutenances, journées doctorants, événements scientifiques et projets en cours.</p>
+            </div>
+        </div>
+
+        <div class="content-tabs">
+            <div class="content-tab">
+                <h4>Organigramme</h4>
+                <ul>
+                    <li>Directeur: Hacène FOUCHAL</li>
+                    <li>Directeur-adjoint: Olivier FLAUZAC</li>
+                    <li>Effectif: 3 professeurs, 1 HDR, 7 MCF, 2 MCF associés, 1 PRAG, 4 IGR, 2 IE, 1 ASI, 8 doctorants, 1 alternant, 1 secrétaire, 1 professeur associé, 4 membres associés</li>
+                </ul>
+            </div>
+            <div class="content-tab">
+                <h4>Thématiques</h4>
+                <ul>
+                    <li>Connectivité et Internet des objets (IoT)</li>
+                    <li>Intelligence Artificielle et Données (IAD)</li>
+                    <li>Véhicules connectés et autonomes</li>
+                    <li>Imagerie médicale et détection d'anomalies</li>
+                </ul>
+            </div>
+            <div class="content-tab">
+                <h4>Projets</h4>
+                <ul>
+                    <li>InDiD</li>
+                    <li>SCALE</li>
+                    <li>CyMoVe</li>
+                </ul>
+            </div>
+            <div class="content-tab">
+                <h4>Publications récentes</h4>
+                <ul>
+                    <li>Diagnosis of Infectious Diseases using Nano Sensors Network in Nanofluids</li>
+                    <li>Light security scheme for Cooperative, Connected and Automated Mobility (CCAM)</li>
+                    <li>Chapter 7: Cooperative Intelligent Transport Systems</li>
+                    <li>A Survey on IoT Application Architectures</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-grid" id="infos">
+            <div class="info-item">
+                <strong>📍 Localisation</strong>
+                Université de Reims Champagne-Ardenne
+            </div>
+            <div class="info-item">
+                <strong>📞 Téléphone</strong>
+                +33 (0) 3 26 91 89 00
+            </div>
+            <div class="info-item">
+                <strong>✉️ Email</strong>
+                contact@lab-i.univ-reims.fr
+            </div>
+            <div class="info-item">
+                <strong>🕐 Horaires</strong>
+                Lundi - Vendredi: 9h00 - 18h00
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Lab-I. Tous droits réservés.</p>
+        <p>Université de Reims Champagne-Ardenne</p>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button class="chatbot-bubble" id="chatbotBubble" title="Ouvrir le chat">
+            💬
+        </button>
+
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">
+                <h3>Lab-I Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">×</button>
+            </div>
+
+            <div class="chatbot-status" id="chatbotStatus">
+                Mode test: réponses via l'API locale quand elle est disponible, sinon réponse de secours avec les infos du site.
+            </div>
+
+            <div class="quick-questions" id="quickQuestions">
+                <button class="quick-question" data-question="Qu'est-ce que le Lab-I?">Lab-I ?</button>
+                <button class="quick-question" data-question="Qui dirige le laboratoire?">Direction</button>
+                <button class="quick-question" data-question="Où êtes-vous situé?">Localisation</button>
+                <button class="quick-question" data-question="Quels sont vos horaires?">Horaires</button>
+                <button class="quick-question" data-question="Quelles sont les thématiques?">Thématiques</button>
+                <button class="quick-question" data-question="Quels membres font partie du Lab-I?">Membres</button>
+                <button class="quick-question" data-question="Comment vous contacter?">Contact</button>
+                <button class="quick-question" data-question="Quels projets avez-vous?">Projets</button>
+                <button class="quick-question" data-question="Quelles publications récentes avez-vous?">Publications</button>
+            </div>
+
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    <div class="message-content">
+                        Bonjour! 👋 Bienvenue au Lab-I. Comment puis-je vous aider?
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-input-area">
+                <input 
+                    type="text" 
+                    id="chatbotInput" 
+                    placeholder="Tapez votre message..."
+                    autocomplete="off"
+                />
+                <button id="chatbotSend" title="Envoyer">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const RASA_SERVER = 'http://localhost:5005';
+        const SENDER_ID = `user_${Date.now()}`;
+
+        const LABI_KNOWLEDGE_BASE = [
+            {
+                id: 'general',
+                title: 'Présentation du LAB-I',
+                keywords: ['lab-i', 'laboratoire', 'ur4474', 'informatique', 'urca', 'recherche'],
+                answer: 'Le LAB-I* est le Laboratoire d\'Informatique de l\'URCA, UR4474. Il a été créé en 2024 et travaille notamment sur l\'IoT et l\'intelligence artificielle.',
+            },
+            {
+                id: 'organization',
+                title: 'Organigramme',
+                keywords: ['organigramme', 'direction', 'directeur', 'directeur adjoint', 'hacene fouchal', 'olivier flauzac'],
+                answer: 'Organigramme du LAB-I* : directeur Hacène FOUCHAL, directeur-adjoint Olivier FLAUZAC, avec des professeurs, MCF, ingénieurs, doctorants et membres associés.',
+            },
+            {
+                id: 'members',
+                title: 'Membres',
+                keywords: ['membre', 'membres', 'professeur', 'doctorant', 'ingénieur', 'alternant', 'associe'],
+                answer: 'La page Membres regroupe les professeurs, MCF HDR, MCF, ingénieurs, doctorants, alternants, secrétaires et membres associés du laboratoire.',
+            },
+            {
+                id: 'themes',
+                title: 'Thématiques',
+                keywords: ['theme', 'thematique', 'iot', 'iad', 'intelligence artificielle', 'donnees', 'objets connectes'],
+                answer: 'Les thématiques du LAB-I* sont la connectivité et Internet des objets (IoT) et l\'intelligence artificielle et données (IAD).',
+            },
+            {
+                id: 'projects',
+                title: 'Projets',
+                keywords: ['projet', 'projects', 'indid', 'scale', 'cymove', 'cits', 'mobilite'],
+                answer: 'La page Projets présente notamment InDiD, SCALE et CyMoVe.',
+            },
+            {
+                id: 'publications',
+                title: 'Publications',
+                keywords: ['publication', 'publications', 'article', 'doi', 'revue', 'ouvrage'],
+                answer: 'La page Publications contient des articles et chapitres récents, par exemple des travaux 2025 sur les nano-capteurs et la mobilité coopérative, ainsi que des publications 2024 sur les C-ITS et l\'IoT.',
+            },
+            {
+                id: 'theses',
+                title: 'Thèses',
+                keywords: ['these', 'theses', 'doctorant', 'soutenance'],
+                answer: 'La page Thèses présente les thèses du laboratoire. Le site met aussi en avant des soutenances et des doctorants dans les actualités.',
+            },
+            {
+                id: 'internships',
+                title: 'Stages',
+                keywords: ['stage', 'stages', 'internship', 'stage de recherche'],
+                answer: 'La page Stages présente les stages liés au LAB-I*.',
+            },
+            {
+                id: 'news',
+                title: 'Actualités',
+                keywords: ['actualite', 'actualites', 'news', 'webinaire', 'ccam', 'scale', 'ma these en 180s'],
+                answer: 'Actualités récentes du site: webinaire SCALE le 26/03/2026, premier prix de David Nonon Saa au concours Ma Thèse en 180s le 20/03/2026, réunion CCAM le 05/03/2026.',
+            },
+            {
+                id: 'location',
+                title: 'Localisation',
+                keywords: ['localisation', 'adresse', 'ou', 'site', 'campus', 'reims', 'situe', 'situes', 'localise', 'localises'],
+                answer: 'Le LAB-I* est localisé sur deux sites: Campus Moulin de la Housse et IUT RCC, à Reims.',
+            },
+            {
+                id: 'contact',
+                title: 'Contact',
+                keywords: ['contact', 'email', 'telephone', 'joindre', 'contacter'],
+                answer: 'Contact: https://lab-i.univ-reims.fr/contact',
+            },
+            {
+                id: 'hours',
+                title: 'Horaires',
+                keywords: ['horaire', 'horaires', 'ouvert', 'ouverture', 'ferme', 'heures d ouverture'],
+                answer: 'Le site du LAB-I* ne publie pas d\'horaires précis. Je n\'ai pas cette information sur le site.',
+            },
+        ];
+
+        const STOP_WORDS = new Set([
+            'le', 'la', 'les', 'de', 'du', 'des', 'un', 'une', 'et', 'a', 'au', 'aux', 'en', 'sur', 'pour', 'que', 'qui', 'quoi', 'est', 'sont', 'tu', 'vous', 'je', 'me', 'm', 'nous', 'ce', 'cette', 'ces', 'dans', 'par', 'avec', 'sur', 'où', 'ou', 'quel', 'quelle', 'quels', 'quelles', 'd', 'l', 'y', 'il', 'elle'
+        ]);
+
+        // DOM Elements
+        const bubble = document.getElementById('chatbotBubble');
+        const container = document.getElementById('chatbotContainer');
+        const closeBtn = document.getElementById('chatbotClose');
+        const messagesDiv = document.getElementById('chatbotMessages');
+        const inputField = document.getElementById('chatbotInput');
+        const sendBtn = document.getElementById('chatbotSend');
+        const quickQuestions = document.getElementById('quickQuestions');
+
+        // Toggle chat container
+        bubble.addEventListener('click', () => {
+            container.classList.toggle('active');
+            if (container.classList.contains('active')) {
+                inputField.focus();
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            container.classList.remove('active');
+        });
+
+        quickQuestions.addEventListener('click', (event) => {
+            const button = event.target.closest('.quick-question');
+            if (!button) return;
+            inputField.value = button.dataset.question;
+            sendMessage();
+        });
+
+        // Send message on Enter key
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && inputField.value.trim()) {
+                sendMessage();
+            }
+        });
+
+        // Send message on button click
+        sendBtn.addEventListener('click', () => {
+            if (inputField.value.trim()) {
+                sendMessage();
+            }
+        });
+
+        // Send message function
+        async function sendMessage() {
+            const message = inputField.value.trim();
+            if (!message) return;
+
+            displayMessage(message, 'user');
+            inputField.value = '';
+
+            showTypingIndicator();
+
+            try {
+                const response = await fetch(`${RASA_SERVER}/webhooks/rest/webhook`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        sender: SENDER_ID,
+                        message: message,
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to get response from Rasa');
+                }
+
+                const data = await response.json();
+                hideTypingIndicator();
+
+                if (data.length === 0) {
+                    displayFallbackResponse(message);
+                } else {
+                    data.forEach((response) => {
+                        if (response.text) {
+                            displayMessage(response.text, 'bot');
+                        }
+                    });
+                }
+
+                scrollToBottom();
+            } catch (error) {
+                hideTypingIndicator();
+                console.error('Error:', error);
+                displayFallbackResponse(message);
+            }
+        }
+
+        function displayFallbackResponse(message) {
+            const semanticAnswer = getSemanticAnswer(message);
+            const fallback = semanticAnswer || 'Je n\'ai pas cette information sur le site du LAB-I*. Essayez: Bonjour, Qui dirige le laboratoire?, Quelles sont les thématiques?, Quels sont vos horaires?';
+            displayMessage(fallback, 'bot');
+        }
+
+        function getSemanticAnswer(message) {
+            const query = normalizeText(message);
+            const queryTokens = tokenize(query);
+
+            let bestEntry = null;
+            let bestScore = 0;
+
+            LABI_KNOWLEDGE_BASE.forEach((entry) => {
+                const score = scoreEntry(query, queryTokens, entry);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestEntry = entry;
+                }
+            });
+
+            if (bestEntry && bestScore >= 1.0) {
+                return bestEntry.answer;
+            }
+
+            return null;
+        }
+
+        function scoreEntry(query, queryTokens, entry) {
+            const haystack = normalizeText([entry.title, entry.answer, ...(entry.keywords || [])].join(' '));
+            let score = 0;
+
+            queryTokens.forEach((token) => {
+                if (haystack.includes(token)) {
+                    score += 1;
+                }
+            });
+
+            (entry.keywords || []).forEach((keyword) => {
+                const normalizedKeyword = normalizeText(keyword);
+                if (!normalizedKeyword) {
+                    return;
+                }
+
+                if (query.includes(normalizedKeyword)) {
+                    score += 2;
+                }
+
+                if (queryTokens.some((token) => token === normalizedKeyword || token.includes(normalizedKeyword) || normalizedKeyword.includes(token))) {
+                    score += 1;
+                }
+            });
+
+            if (normalizeText(entry.title) && query.includes(normalizeText(entry.title))) {
+                score += 2;
+            }
+
+            return score / Math.max(1, queryTokens.length);
+        }
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[?!.,;:\-]/g, ' ')
+                .trim();
+        }
+
+        function tokenize(text) {
+            return normalizeText(text)
+                .split(/\s+/)
+                .map((token) => token.trim())
+                .filter((token) => token && !STOP_WORDS.has(token));
+        }
+
+        // Display message in chat
+        function displayMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${escapeHtml(text)}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // Show/hide typing indicator
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            messagesDiv.appendChild(typingDiv);
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            const typingDiv = document.getElementById('typingIndicator');
+            if (typingDiv) {
+                typingDiv.remove();
+            }
+        }
+
+        // Scroll to bottom
+        function scrollToBottom() {
+            setTimeout(() => {
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 0);
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

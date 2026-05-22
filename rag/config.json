@@ -1,0 +1,9 @@
+{
+  "model": "all-MiniLM-L6-v2",
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "source": "site",
+  "seed_url": "https://lab-i.univ-reims.fr/",
+  "max_pages": 80,
+  "pages_indexed": 80
+}

@@ -1,0 +1,111 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - Bonjour
+    - Salut
+    - Bonsoir
+    - Hello
+
+- intent: goodbye
+  examples: |
+    - Au revoir
+    - À bientôt
+    - Merci au revoir
+
+- intent: ask_info_general
+  examples: |
+    - Qu'est-ce que le LAB-I*
+    - Présente-moi le laboratoire
+    - C'est quoi le LAB-I*
+    - Parlez-moi du LAB-I*
+    - Quel est le laboratoire d'informatique de l'URCA?
+
+- intent: ask_organization
+  examples: |
+    - Qui dirige le laboratoire?
+    - Quel est l'organigramme?
+    - Qui est le directeur du LAB-I*
+    - Qui est le directeur-adjoint?
+
+- intent: ask_members
+  examples: |
+    - Qui sont les membres du laboratoire?
+    - La page membres
+    - Quels sont les membres?
+    - Liste des membres du LAB-I*
+
+- intent: ask_publications
+  examples: |
+    - Quelles publications récentes avez-vous?
+    - La page publications
+    - Montre-moi les publications
+    - Quels articles sont publiés?
+
+- intent: ask_projects
+  examples: |
+    - Quels projets avez-vous?
+    - La page projets
+    - Quels projets sont présentés?
+    - Parle-moi des projets InDiD SCALE CyMoVe
+
+- intent: ask_themes
+  examples: |
+    - Quelles sont les thématiques?
+    - Quels sont les thèmes du laboratoire?
+    - IoT et IA
+    - La page thématiques
+
+- intent: ask_theses
+  examples: |
+    - La page thèses
+    - Quelles thèses?
+    - Y a-t-il des thèses?
+    - Montre-moi les thèses du laboratoire
+
+- intent: ask_internships
+  examples: |
+    - La page stages
+    - Quels stages proposez-vous?
+    - Y a-t-il des stages?
+    - Montre-moi les stages du LAB-I*
+
+- intent: ask_news
+  examples: |
+    - Quelles sont les actualités?
+    - Les dernières nouvelles
+    - Qu'est-ce qui est récent sur le site?
+    - Actualités du LAB-I*
+
+- intent: ask_location
+  examples: |
+    - Où se trouve le LAB-I*
+    - Quelle est l'adresse?
+    - Où êtes-vous situés?
+    - Localisation du laboratoire
+
+- intent: ask_contact
+  examples: |
+    - Comment vous contacter?
+    - La page contact
+    - Quel est le lien de contact?
+    - Où puis-je vous joindre?
+
+- intent: ask_opening_hours
+  examples: |
+    - Quels sont vos horaires?
+    - Quelles sont vos heures d'ouverture?
+    - À quelle heure êtes-vous ouverts?
+    - Les horaires du LAB-I*
+    - Horaire du laboratoire
+    - Horaires
+    - Vous êtes ouverts quand?
+    - Êtes-vous ouverts aujourd'hui?
+
+- intent: nlu_fallback
+  examples: |
+    - Tu peux m'aider avec mes devoirs?
+    - Parle-moi de la météo
+    - Quel âge as-tu?
+    - Comment coder en Python?

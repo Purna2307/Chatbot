@@ -1,0 +1,10 @@
+beautifulsoup4
+requests
+tqdm
+sentence-transformers
+numpy
+scikit-learn
+rasa-sdk
+openai
+python-dotenv
+rasa

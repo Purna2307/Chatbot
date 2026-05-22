@@ -1,0 +1,72 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - nlu_fallback
+  - ask_info_general
+  - ask_organization
+  - ask_members
+  - ask_publications
+  - ask_projects
+  - ask_themes
+  - ask_theses
+  - ask_internships
+  - ask_news
+  - ask_location
+  - ask_contact
+  - ask_opening_hours
+
+responses:
+  utter_greet:
+    - text: "Bonjour. Je peux répondre uniquement aux questions sur le LAB-I* et son site officiel."
+
+  utter_goodbye:
+    - text: "Au revoir."
+  
+  utter_info_general:
+    - text: "Le LAB-I* est le Laboratoire d'Informatique de l'URCA, UR4474. Il travaille notamment sur l'IoT et l'intelligence artificielle."
+
+  utter_organization:
+    - text: "Organigramme du LAB-I* : directeur Hacène FOUCHAL, directeur-adjoint Olivier FLAUZAC, avec des professeurs, MCF, ingénieurs, doctorants et membres associés."
+
+  utter_members:
+    - text: "La page Membres regroupe les professeurs, MCF HDR, MCF, ingénieurs, doctorants, alternants, secrétaires et membres associés du laboratoire."
+
+  utter_publications:
+    - text: "La page Publications contient des articles et chapitres récents, par exemple des travaux 2025 sur les nano-capteurs et la mobilité coopérative, ainsi que des publications 2024 sur les C-ITS et l'IoT."
+
+  utter_projects:
+    - text: "La page Projets présente notamment InDiD, SCALE et CyMoVe."
+
+  utter_themes:
+    - text: "Les thématiques du LAB-I* sont la connectivité et Internet des objets (IoT) et l'intelligence artificielle et données (IAD)."
+
+  utter_theses:
+    - text: "La page Thèses présente les thèses du laboratoire. Le site met aussi en avant des soutenances et des doctorants dans les actualités."
+
+  utter_internships:
+    - text: "La page Stages présente les stages liés au LAB-I*."
+
+  utter_news:
+    - text: "Actualités récentes du site: webinaire SCALE le 26/03/2026, premier prix de David Nonon Saa au concours Ma Thèse en 180s le 20/03/2026, réunion CCAM le 05/03/2026."
+  
+  utter_location:
+    - text: "Le LAB-I* est localisé sur deux sites: Campus Moulin de la Housse et IUT RCC, à Reims."
+  
+  utter_contact:
+    - text: "Contact: https://lab-i.univ-reims.fr/contact"
+
+  utter_opening_hours:
+    - text: "Le site du LAB-I* ne publie pas d'horaires précis. Je n'ai pas cette information sur le site."
+
+  utter_default:
+    - text: "Je n'ai pas cette information sur le site du LAB-I*."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+actions:
+  - action_retrieve_site_info
+  - action_rag_retrieve
